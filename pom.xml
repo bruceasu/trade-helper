@@ -1,0 +1,162 @@
+<project
+    xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>me.asu</groupId>
+    <artifactId>trade-analysis</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+    <name>trade-analysis</name>
+    <url>https://github.com/bruceasu/FLogger</url>
+    <description>Analysis Trades</description>
+
+
+    <properties>
+      <maven.compiler.source>1.8</maven.compiler.source>
+      <maven.compiler.target>1.8</maven.compiler.target>
+      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+      <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>org.jfree</groupId>
+            <artifactId>jfreechart</artifactId>
+            <version>1.5.4</version>
+        </dependency>
+        <!-- HTML -> PDF -->
+<!--        <dependency>-->
+<!--            <groupId>com.openhtmltopdf</groupId>-->
+<!--            <artifactId>openhtmltopdf-core</artifactId>-->
+<!--            <version>1.0.10</version>-->
+<!--        </dependency>-->
+<!--        <dependency>-->
+<!--            <groupId>com.openhtmltopdf</groupId>-->
+<!--            <artifactId>openhtmltopdf-pdfbox</artifactId>-->
+<!--            <version>1.0.10</version>-->
+<!--        </dependency>-->
+    </dependencies>
+    <!--项目开发者列表 -->
+    <developers>
+        <developer>
+            <!--SCM里项目开发者的唯一标识符 -->
+            <id>Bruce Asu</id>
+            <!--项目开发者的全名 -->
+            <name>Bruce Asu</name>
+            <!--项目开发者的email -->
+            <email>bruceasu@gmail.com</email>
+            <!--项目开发者的主页的URL -->
+            <url>https://github.com/bruceasu</url>
+            <!--项目开发者在项目中扮演的角色，角色元素描述了各种角色 -->
+            <roles>
+                <role>developer</role>
+                <role>Fork</role>
+                <role>Architect</role>
+            </roles>
+            <!--项目开发者所属组织 -->
+            <organization>freedom</organization>
+            <!--项目开发者所属组织的URL -->
+            <organizationUrl />
+            <!--项目开发者属性，如即时消息如何处理等 -->
+            <properties>
+                <dept>No</dept>
+            </properties>
+            <!--项目开发者所在时区， -11到12范围内的整数。 -->
+            <timezone>+8</timezone>
+        </developer>
+    </developers>
+
+    <!--项目的其他贡献者列表 -->
+    <contributors>
+        <!--项目的其他贡献者。参见developers/developer元素 -->
+        <contributor>
+            <name />
+            <email />
+            <url />
+            <organization />
+            <organizationUrl />
+            <roles />
+            <timezone />
+            <properties />
+        </contributor>
+
+    </contributors>
+    <scm>
+        <url>https://github.com/bruceasu/flogger</url>
+        <connection>scm:git:https://github.com/bruceasu/flogger.git</connection>
+        <developerConnection
+        >scm:git:ssh://git@github.com/bruceasu/flogger.git</developerConnection>
+        <tag>HEAD</tag>
+    </scm>
+    <licenses>
+        <license>
+            <name>The Apache License, Version 2.0</name>
+            <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+        </license>
+    </licenses>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>2.2.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>2.9.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                </configuration>
+            </plugin>
+             <!-- 方便直接用 java -jar 运行 Main -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.6.0</version>
+                <configuration>
+                    <descriptorRefs>
+                        <descriptorRef>jar-with-dependencies</descriptorRef>
+                    </descriptorRefs>
+                    <archive>
+                        <manifest>
+                            <mainClass>Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>make-assembly</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

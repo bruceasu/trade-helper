@@ -1,0 +1,3 @@
+open_time,close_time,symbol,side,open_price,close_price,volume
+2024-01-01 09:01:10,2024-01-01 09:02:30,EURUSD,long,1.10050,1.10090,10000
+2024-01-01 09:02:10,2024-01-01 09:03:10,EURUSD,short,1.10095,1.10120,8000
